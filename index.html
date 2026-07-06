@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niranjan Chikkegowda — Data & Business Analyst</title>
+<meta name="description" content="Niranjan Chikkegowda — Data & Business Analyst in Dublin, Ireland. MSc Business Analytics (UCD Smurfit). Python, SQL, Power BI, NLP.">
+<style>
+  :root{
+    --bg:#0b0f19; --bg2:#111827; --card:#151d2e; --border:#233047;
+    --text:#e5eaf3; --muted:#8b98b0; --accent:#22d3ee; --accent2:#818cf8;
+    --green:#34d399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+  canvas#bg{position:fixed;inset:0;z-index:0;opacity:.5}
+  .wrap{position:relative;z-index:1;max-width:1050px;margin:0 auto;padding:0 24px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,15,25,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:700;color:var(--accent);font-size:1.1rem}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.92rem;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+  header{min-height:100vh;display:flex;align-items:center;padding-top:60px}
+  .tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin-bottom:14px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .type{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:clamp(1rem,2.5vw,1.3rem);min-height:1.6em}
+  .type::after{content:'▌';animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{color:var(--muted);max-width:640px;margin:18px 0 28px}
+  .btns a{display:inline-block;text-decoration:none;border-radius:8px;padding:11px 22px;font-weight:600;margin-right:12px;margin-bottom:10px;transition:transform .2s,box-shadow .2s}
+  .btn-p{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b0f19}
+  .btn-o{border:1px solid var(--border);color:var(--text)}
+  .btns a:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,211,238,.25)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--accent)}
+  .stat small{color:var(--muted)}
+  section{padding:90px 0}
+  h2{font-size:1.9rem;margin-bottom:8px}
+  h2::before{content:'// ';color:var(--accent);font-family:ui-monospace,monospace;font-size:1.2rem}
+  .sub{color:var(--muted);margin-bottom:36px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+  .reveal.on{opacity:1;transform:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .skill-row{margin-bottom:16px}
+  .skill-row .lbl{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+  .bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:.82rem;color:var(--muted)}
+  .timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:28px}
+  .titem{position:relative;margin-bottom:38px}
+  .titem::before{content:'';position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+  .titem .when{color:var(--accent);font-size:.85rem;font-family:ui-monospace,monospace}
+  .titem h3{margin:2px 0}
+  .titem .org{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+  .titem ul{margin:8px 0 0 18px;color:var(--muted);font-size:.93rem}
+  .titem li{margin-bottom:5px}
+  .proj h3{margin-bottom:6px}
+  .proj p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+  .proj .links a{color:var(--accent);text-decoration:none;font-size:.9rem;margin-right:16px}
+  .proj .links a:hover{text-decoration:underline}
+  .metric{color:var(--green);font-weight:600}
+  .contact-card{text-align:center;padding:48px 26px}
+  .contact-card a{color:var(--accent);text-decoration:none}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px}
+  .contact-links a{border:1px solid var(--border);border-radius:10px;padding:12px 22px;color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+  .contact-links a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav><div class="wrap">
+  <div class="logo">NC<span style="color:var(--accent2)">.</span></div>
+  <div>
+    <a href="#skills">Skills</a><a href="#experience">Experience</a>
+    <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <span class="tag">Open to work · Dublin, Ireland</span>
+  <h1>Niranjan <span>Chikkegowda</span></h1>
+  <div class="type" id="type"></div>
+  <p class="lead">MSc Business Analytics graduate (UCD Michael Smurfit Graduate Business School) with 17 months of enterprise software engineering experience at Accenture. I combine engineering rigour with applied analytics to turn messy data into decisions.</p>
+  <div class="btns">
+    <a class="btn-p" href="#projects">View projects</a>
+    <a class="btn-o" href="https://github.com/Niranjan-gowda" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn-o" href="https://www.linkedin.com/in/niranjan-chikkegowda/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-n="40" data-suf="%">0</b><small>reduction in manual AE review time (ICON plc)</small></div>
+    <div class="stat"><b data-n="200" data-suf="k+">0</b><small>ball-by-ball records analysed</small></div>
+    <div class="stat"><b data-n="17" data-suf="">0</b><small>months enterprise engineering at Accenture</small></div>
+    <div class="stat"><b data-n="4" data-suf="">0</b><small>U.S. state programmes supported at scale</small></div>
+  </div>
+</div></header>
+
+<section id="skills"><div class="wrap">
+  <h2 class="reveal">Skills</h2>
+  <p class="sub reveal">The toolkit I use day to day</p>
+  <div class="grid2">
+    <div class="card reveal">
+      <div class="skill-row"><div class="lbl"><span>Python (pandas, scikit-learn)</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+      <div class="skill-row"><div class="lbl"><span>SQL</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="skill-row"><div class="lbl"><span>Power BI &amp; Tableau</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill-row"><div class="lbl"><span>Machine Learning &amp; NLP</span><span>82%</span></div><div class="bar"><i data-w="82"></i></div></div>
+      <div class="skill-row"><div class="lbl"><span>Excel &amp; Statistical Modelling</span><span>86%</span></div><div class="bar"><i data-w="86"></i></div></div>
+      <div class="skill-row"><div class="lbl"><span>Java (enterprise)</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:4px">Analytics &amp; ML</h3>
+      <div class="chips"><span class="chip">Time Series Forecasting</span><span class="chip">Predictive Analytics</span><span class="chip">Data Wrangling</span><span class="chip">Statistical Modelling</span><span class="chip">Clustering</span></div>
+      <h3 style="margin:18px 0 4px">Generative AI</h3>
+      <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">OpenAI API</span><span class="chip">Hugging Face</span><span class="chip">ClinicalBERT</span><span class="chip">BART</span></div>
+      <h3 style="margin:18px 0 4px">Dev &amp; Workflow</h3>
+      <div class="chips"><span class="chip">Git</span><span class="chip">Jenkins</span><span class="chip">Agile / Scrum</span><span class="chip">Streamlit</span></div>
+      <h3 style="margin:18px 0 4px">Certifications</h3>
+      <div class="chips"><span class="chip">Python Data Associate — DataCamp (2025)</span><span class="chip">Microsoft PL-300 Power BI (in progress)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience" style="background:var(--bg2)"><div class="wrap">
+  <h2 class="reveal">Experience</h2>
+  <p class="sub reveal">Where I've built things that matter</p>
+  <div class="timeline">
+    <div class="titem reveal">
+      <span class="when">May 2025 — Aug 2025</span>
+      <h3>Data Science Project Student</h3>
+      <div class="org">ICON plc · Dublin, Ireland</div>
+      <ul>
+        <li>Designed and deployed an end-to-end NLP pipeline detecting and classifying adverse drug events from unstructured clinical text, <span class="metric">reducing manual safety-team review time by 40%</span>.</li>
+        <li>Integrated lexicon-based rule matching, ontology mapping via BioPortal, and zero-shot classification using BART and ClinicalBERT for robust multi-model detection.</li>
+        <li>Built FDA data integration and multilingual text handling for comprehensive pharmacovigilance reporting.</li>
+        <li>Delivered a Streamlit interface for real-time extraction, filtering, and summarisation for medical safety teams.</li>
+      </ul>
+    </div>
+    <div class="titem reveal">
+      <span class="when">Jan 2023 — Jun 2024</span>
+      <h3>Software Engineer (Advanced App Engineering Associate)</h3>
+      <div class="org">Accenture · Bangalore, India</div>
+      <ul>
+        <li>Java full-stack developer on the Accenture Human Services Suite, delivering healthcare and benefit-management solutions for four U.S. state governments.</li>
+        <li>Enhanced the Benefit Management Portal enabling caseworkers to process SNAP, TANF, and Medicaid applications at scale.</li>
+        <li>Built Snow-bot, a Java automation tool migrating incidents between ServiceNow and Jira — <span class="metric">up to 20 incidents daily</span>, eliminating manual re-entry.</li>
+        <li>Resolved critical production defects and implemented backend query optimisations, measurably reducing system downtime.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2 class="reveal">Projects</h2>
+  <p class="sub reveal">Selected work — code on GitHub</p>
+  <div class="grid2">
+    <div class="card proj reveal">
+      <h3>🧬 Automated Adverse Event Monitoring</h3>
+      <p>NLP pipeline extracting, normalising, and classifying adverse events from FDA FAERS clinical narratives. Biomedical NER, negation detection, brand→generic drug mapping, and zero-shot classification — built with ICON plc.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SciSpaCy</span><span class="chip">Transformers</span><span class="chip">Streamlit</span></div>
+      <div class="links" style="margin-top:14px"><a href="https://github.com/Niranjan-gowda/ICON-Capstone-AE-Monitoring" target="_blank" rel="noopener">View code →</a></div>
+    </div>
+    <div class="card proj reveal">
+      <h3>🏏 IPL Matchup &amp; Strategy Dashboard</h3>
+      <p>Interactive Streamlit dashboard analysing 200,000+ ball-by-ball deliveries: batter-vs-bowler matchups, phase analysis, and player clustering with engineered features like the Dot Ball Pressure Index.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Plotly</span><span class="chip">Streamlit</span></div>
+      <div class="links" style="margin-top:14px"><a href="https://github.com/Niranjan-gowda/IPL-Cricket-Dashboard" target="_blank" rel="noopener">View code →</a></div>
+    </div>
+    <div class="card proj reveal">
+      <h3>✈️ Flight Delay Decision Support System</h3>
+      <p>Interactive Tableau BI dashboard analysing U.S. civil flight delay data — filters, KPIs, and seasonal/carrier-level exploration enabling stakeholders to compare airline performance and explore delay causes.</p>
+      <div class="chips"><span class="chip">Tableau</span><span class="chip">Python</span><span class="chip">Excel</span></div>
+    </div>
+    <div class="card proj reveal" style="display:flex;flex-direction:column;justify-content:center;text-align:center;border-style:dashed">
+      <h3 style="color:var(--muted)">Next up</h3>
+      <p>SQL + Power BI dashboard on Irish CSO open data — in progress.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="education" style="background:var(--bg2)"><div class="wrap">
+  <h2 class="reveal">Education</h2>
+  <p class="sub reveal"></p>
+  <div class="grid2">
+    <div class="card reveal">
+      <span class="when" style="color:var(--accent);font-family:ui-monospace,monospace;font-size:.85rem">Sept 2024 — Dec 2025</span>
+      <h3>MSc Business Analytics</h3>
+      <p style="color:var(--muted)">University College Dublin — Michael Smurfit Graduate Business School, Dublin, Ireland</p>
+    </div>
+    <div class="card reveal">
+      <span class="when" style="color:var(--accent);font-family:ui-monospace,monospace;font-size:.85rem">Aug 2018 — Jun 2022</span>
+      <h3>BEng Electrical &amp; Electronics Engineering</h3>
+      <p style="color:var(--muted)">New Horizon College of Engineering — Karnataka, India</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="card contact-card reveal">
+    <h2 style="margin-bottom:6px">Let's talk</h2>
+    <p class="sub" style="margin-bottom:0">Open to Data Analyst &amp; Business Analyst roles in Ireland.</p>
+    <div class="contact-links">
+      <a href="mailto:niranjangowda392@gmail.com">✉️ niranjangowda392@gmail.com</a>
+      <a href="tel:+353870359773">📞 (087) 035-9773</a>
+      <a href="https://www.linkedin.com/in/niranjan-chikkegowda/" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a href="https://github.com/Niranjan-gowda" target="_blank" rel="noopener">🧑‍💻 GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 Niranjan Chikkegowda · Built with plain HTML, CSS &amp; JS</footer>
+
+<script>
+// ---- particle network background ----
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,pts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+rs();addEventListener('resize',rs);
+const N=Math.min(90,Math.floor(innerWidth/14));
+for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fillStyle='rgba(34,211,238,.55)';cx.fill();}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);
+      cx.strokeStyle=`rgba(129,140,248,${(1-d/130)*.22})`;cx.stroke();}}
+  requestAnimationFrame(loop);
+})();
+// ---- typing effect ----
+const roles=['Data Analyst','Business Analyst','Python · SQL · Power BI','NLP & Machine Learning'];
+const t=document.getElementById('type');let ri=0,ci=0,del=false;
+(function tick(){
+  const w=roles[ri];
+  t.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(tick,70)}
+  else if(!del){del=true;setTimeout(tick,1600)}
+  else if(ci>0){ci--;setTimeout(tick,35)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}
+})();
+// ---- scroll reveal + skill bars + counters ----
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  io.unobserve(e.target);
+}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.n,suf=el.dataset.suf,t0=performance.now();
+  (function step(now){const p=Math.min((now-t0)/1400,1);
+    el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;
+    if(p<1)requestAnimationFrame(step);})(t0);
+  io2.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.stat b').forEach(el=>io2.observe(el));
+</script>
+</body>
+</html>
